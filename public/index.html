@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отрывной — личный календарь и новости</title>
+  <meta name="description" content="Отрывной календарь с привычками, развлечениями и новостями по вашим интересам">
+  <meta name="theme-color" content="#c41e2c">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#top" id="top">Отрывной</a>
+    <nav class="nav" id="nav" aria-label="Разделы" hidden>
+      <a href="#day">День</a>
+      <a href="#habits">Привычки</a>
+      <a href="#fun">Развлечения</a>
+      <a href="#news">Новости</a>
+    </nav>
+    <button class="button ghost" id="edit-profile" type="button" data-action="edit-profile" hidden>Профиль</button>
+  </header>
+
+  <main>
+    <noscript><p class="notice">Для работы страницы нужен JavaScript.</p></noscript>
+
+    <section class="welcome" id="welcome" aria-labelledby="welcome-title" hidden></section>
+
+    <div class="board" id="board" hidden>
+      <section class="leaf-wrap" id="day" aria-label="Выбранный день"></section>
+
+      <section class="tile habits" id="habits" aria-labelledby="habits-title">
+        <div id="habits-head"></div>
+        <div id="habits-list"></div>
+        <form class="add-habit" id="add-habit">
+          <label class="sr-only" for="habit-name">Новая привычка</label>
+          <input id="habit-name" name="name" maxlength="60" autocomplete="off" placeholder="Новая привычка">
+          <button class="button" type="submit">Добавить</button>
+          <p class="field-error" id="habit-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="tile calendar" id="calendar" aria-label="Календарь"></section>
+
+      <aside class="fun" id="fun" aria-label="Развлечения">
+        <section class="tile night" id="horoscope" aria-labelledby="horoscope-title"></section>
+        <section class="tile night" id="tarot" aria-labelledby="tarot-title"></section>
+        <section class="tile night" id="dice" aria-labelledby="dice-title"></section>
+      </aside>
+
+      <section class="tile tuning-tile" id="tuning" aria-label="Обучение подборки"></section>
+
+      <section class="tile news" id="news" aria-labelledby="news-title">
+        <div id="news-head"></div>
+        <div id="news-list" aria-live="off"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="profile-dialog" aria-labelledby="profile-title"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

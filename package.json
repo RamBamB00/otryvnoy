@@ -1,0 +1,17 @@
+{
+  "name": "otryvnoy",
+  "version": "1.0.0",
+  "description": "Отрывной — личный календарь с привычками, развлечениями и новостями, которые учатся на отметках",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "sample": "node scripts/run-with-mode.mjs sample",
+    "fail": "node scripts/run-with-mode.mjs fail",
+    "test": "node --test \"tests/*.test.js\"",
+    "e2e": "node scripts/e2e.mjs",
+    "update-sample": "node scripts/update-sample.mjs",
+    "history": "node scripts/export-history.mjs"
+  }
+}
